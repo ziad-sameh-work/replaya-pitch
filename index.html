@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ربلايا - Replya | منصة التجارة الإلكترونية الذكية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="enhancements.css">
+    <link rel="stylesheet" href="premium-effects.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Navigation Dots -->
+    <nav class="nav-dots">
+        <a href="#hero" class="dot active"></a>
+        <a href="#waiting" class="dot"></a>
+        <a href="#problem" class="dot"></a>
+        <a href="#scale" class="dot"></a>
+        <a href="#solution" class="dot"></a>
+        <a href="#features" class="dot"></a>
+        <a href="#status" class="dot"></a>
+        <a href="#market" class="dot"></a>
+        <a href="#investment" class="dot"></a>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section class="section" id="hero">
+        <div class="bg-gradient"></div>
+        <div class="container">
+            <div class="time-badge">
+                <span class="time">08:00 صباحاً</span>
+                <span class="date">يوم عادي في حياة صاحب براند</span>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="line">تخيل إن عندك</span>
+                <span class="line highlight">براند أونلاين</span>
+            </h1>
+            
+            <p class="hero-subtitle">صحيت الصبح لقيت 50 رسالة على إنستجرام وواتساب</p>
+            
+            <div class="phone-container">
+                <div class="phone">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="phone-status">
+                            <span class="status-time">08:00</span>
+                            <div class="status-icons">
+                                <span class="notif-count">50</span>
+                            </div>
+                        </div>
+                        <div class="notifications" id="notifications"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Waiting -->
+    <section class="section" id="waiting">
+        <div class="container">
+            <h2 class="section-title">العملاء مستنيين رد...</h2>
+            <p class="section-subtitle">وبعضهم مستني بقاله ساعة</p>
+            
+            <div class="waiting-stats">
+                <div class="stat-card danger">
+                    <div class="stat-icon">
+                        <i data-lucide="clock" class="icon"></i>
+                    </div>
+                    <div class="stat-number" data-target="10">0</div>
+                    <div class="stat-unit">دقائق</div>
+                    <div class="stat-label">متوسط الانتظار</div>
+                    <div class="stat-status">خطر فقدان العميل</div>
+                </div>
+                
+                <div class="stat-card critical">
+                    <div class="stat-icon">
+                        <i data-lucide="alert-circle" class="icon"></i>
+                    </div>
+                    <div class="stat-number" data-target="60">0</div>
+                    <div class="stat-unit">دقيقة</div>
+                    <div class="stat-label">أطول انتظار</div>
+                    <div class="stat-status">العميل غادر</div>
+                </div>
+                
+                <div class="stat-card warning">
+                    <div class="stat-icon">
+                        <i data-lucide="trending-down" class="icon"></i>
+                    </div>
+                    <div class="stat-number" data-target="40">0</div>
+                    <div class="stat-unit">%</div>
+                    <div class="stat-label">نسبة الفقد</div>
+                    <div class="stat-status">بسبب التأخير</div>
+                </div>
+            </div>
+            
+            <div class="live-chat">
+                <div class="chat-header">
+                    <span class="live-indicator">
+                    <i data-lucide="circle" class="live-dot"></i>
+                    مباشر
+                </span>
+                    <span>محادثات العملاء</span>
+                </div>
+                <div class="chat-body" id="liveChat"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Problem -->
+    <section class="section" id="problem">
+        <div class="container">
+            <h2 class="section-title">وفي نفس الوقت...</h2>
+            <p class="section-subtitle">مفيش ويب سايت</p>
+            
+            <div class="browser-mockup">
+                <div class="browser-chrome">
+                    <div class="chrome-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="chrome-url">
+                        <i data-lucide="lock" class="icon-xs"></i>
+                        <span>yourbrand.com</span>
+                    </div>
+                    <div class="chrome-actions"></div>
+                </div>
+                <div class="browser-content">
+                    <div class="error-state">
+                        <div class="error-icon">
+                            <i data-lucide="x-circle" class="icon"></i>
+                        </div>
+                        <h3>الموقع غير متاح</h3>
+                        <p>لم يتم إنشاء الموقع بعد</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-icon">
+                            <i data-lucide="dollar-sign" class="icon"></i>
+                        </div>
+                        <h3>تكلفة عالية</h3>
+                    </div>
+                    <p>تطوير موقع احترافي يكلف آلاف الجنيهات</p>
+                    <div class="cost-indicator">
+                        <div class="cost-bar">
+                            <div class="cost-fill" data-width="85"></div>
+                        </div>
+                        <span class="cost-range">15,000 - 50,000 جنيه</span>
+                    </div>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-icon">
+                            <i data-lucide="plug-zap" class="icon"></i>
+                        </div>
+                        <h3>ربط الدفع معقد</h3>
+                    </div>
+                    <p>الدفع المحلي محتاج تكامل تقني صعب</p>
+                    <div class="complexity-steps">
+                        <span class="step">API</span>
+                        <span class="step">Security</span>
+                        <span class="step">Testing</span>
+                        <span class="step">Compliance</span>
+                    </div>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-icon">
+                            <i data-lucide="hourglass" class="icon"></i>
+                        </div>
+                        <h3>وقت طويل</h3>
+                    </div>
+                    <p>من شهر لـ 3 شهور للإطلاق</p>
+                    <div class="timeline-indicator">
+                        <div class="timeline-bar">
+                            <div class="timeline-fill"></div>
+                        </div>
+                        <span class="timeline-duration">1-3 أشهر</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Scale -->
+    <section class="section" id="scale">
+        <div class="container">
+            <h2 class="section-title">ومع الوقت...</h2>
+            <p class="section-subtitle">بتحتاج توظف Agents أكتر</p>
+            
+            <div class="growth-stages">
+                <div class="stage">
+                    <div class="stage-badge">المرحلة 1</div>
+                    <h4>البداية</h4>
+                    <div class="agents-icons">
+                        <i data-lucide="user" class="agent-icon"></i>
+                    </div>
+                    <div class="stage-metrics">
+                        <span class="metric">50 رسالة/يوم</span>
+                        <span class="cost">3,000 ج/شهر</span>
+                    </div>
+                </div>
+                
+                <div class="stage-arrow">→</div>
+                
+                <div class="stage">
+                    <div class="stage-badge">المرحلة 2</div>
+                    <h4>النمو</h4>
+                    <div class="agents-icons">
+                        <i data-lucide="user" class="agent-icon"></i>
+                        <i data-lucide="user" class="agent-icon"></i>
+                        <i data-lucide="user" class="agent-icon"></i>
+                    </div>
+                    <div class="stage-metrics">
+                        <span class="metric">200 رسالة/يوم</span>
+                        <span class="cost">9,000 ج/شهر</span>
+                    </div>
+                </div>
+                
+                <div class="stage-arrow">→</div>
+                
+                <div class="stage danger">
+                    <div class="stage-badge">المرحلة 3</div>
+                    <h4>التوسع</h4>
+                    <div class="agents-icons crowded">
+                        <i data-lucide="user" class="agent-icon"></i>
+                        <i data-lucide="user" class="agent-icon"></i>
+                        <i data-lucide="user" class="agent-icon"></i>
+                        <i data-lucide="user" class="agent-icon"></i>
+                        <i data-lucide="user" class="agent-icon"></i>
+                        <i data-lucide="user" class="agent-icon"></i>
+                    </div>
+                    <div class="stage-metrics">
+                        <span class="metric">500+ رسالة/يوم</span>
+                        <span class="cost danger">18,000+ ج/شهر</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="warning-box">
+                <div class="warning-icon">
+                    <i data-lucide="alert-triangle" class="icon"></i>
+                </div>
+                <p>التكلفة بتزيد كل ما الرسائل تزيد</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Solution -->
+    <section class="section" id="solution">
+        <div class="container">
+            <p class="intro-text">علشان كده عملنا</p>
+            
+            <div class="brand-reveal">
+                <h1 class="brand-logo">
+                    <span class="logo-ar">ربلايا</span>
+                    <span class="logo-en">Replya</span>
+                </h1>
+                <p class="brand-description">منصة متكاملة لإدارة التجارة الإلكترونية والتواصل مع العملاء</p>
+            </div>
+            
+            <div class="logo-animation">
+                <svg viewBox="0 0 200 200" class="animated-svg">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="80" class="circle-1"/>
+                    <circle cx="100" cy="100" r="60" class="circle-2"/>
+                    <circle cx="100" cy="100" r="40" class="circle-3"/>
+                    <text x="100" y="120" class="logo-letter">R</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Features -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="section-title">في أقل من 5 دقايق تقدر تعمل:</h2>
+            
+            <!-- Feature 1 -->
+            <div class="feature-showcase">
+                <div class="feature-number">01</div>
+                <div class="feature-layout">
+                    <div class="feature-visual">
+                        <div class="mockup store-mockup">
+                            <div class="mockup-header">
+                                <span>إنشاء متجر</span>
+                                <span class="timer">
+                                    <i data-lucide="timer" class="icon-sm"></i>
+                                    5 دقائق
+                                </span>
+                            </div>
+                            <div class="progress-steps">
+                                <div class="step done">
+                                    <i data-lucide="check" class="icon-sm"></i>
+                                    اسم المتجر
+                                </div>
+                                <div class="step done">
+                                    <i data-lucide="check" class="icon-sm"></i>
+                                    المنتجات
+                                </div>
+                                <div class="step done">
+                                    <i data-lucide="check" class="icon-sm"></i>
+                                    طرق الدفع
+                                </div>
+                                <div class="step active">
+                                    <i data-lucide="arrow-right" class="icon-sm"></i>
+                                    نشر
+                                </div>
+                            </div>
+                            <div class="store-preview">
+                                <div class="product-card">
+                                    <div class="product-img"></div>
+                                    <div class="product-info">
+                                        <div class="product-name"></div>
+                                        <div class="product-price"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>متجر إلكتروني كامل</h3>
+                        <p>بدون أي خبرة تقنية، اختار التصميم وضيف منتجاتك وابدأ البيع فوراً</p>
+                        <ul class="benefits">
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                تصميمات جاهزة احترافية
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                ربط تلقائي بوسائل الدفع
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                متوافق مع الموبايل
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-showcase reverse">
+                <div class="feature-number">02</div>
+                <div class="feature-layout">
+                    <div class="feature-content">
+                        <h3>كل قنوات التواصل في مكان واحد</h3>
+                        <p>اربط واتساب، إنستجرام، فيسبوك في dashboard واحد</p>
+                        <ul class="benefits">
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                رد من مكان واحد
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                تتبع المحادثات
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                تنظيم تلقائي
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="mockup inbox-mockup">
+                            <div class="inbox-sidebar">
+                                <div class="channel active whatsapp">
+                                    <span>W</span>
+                                    <span class="badge">12</span>
+                                </div>
+                                <div class="channel instagram">
+                                    <span>I</span>
+                                    <span class="badge">8</span>
+                                </div>
+                                <div class="channel facebook">
+                                    <span>F</span>
+                                    <span class="badge">5</span>
+                                </div>
+                            </div>
+                            <div class="inbox-content">
+                                <div class="message-item">
+                                    <div class="msg-avatar">A</div>
+                                    <div class="msg-text">
+                                        <strong>أحمد</strong>
+                                        <p>السعر كام؟</p>
+                                    </div>
+                                </div>
+                                <div class="message-item">
+                                    <div class="msg-avatar">S</div>
+                                    <div class="msg-text">
+                                        <strong>سارة</strong>
+                                        <p>متاح توصيل؟</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-showcase">
+                <div class="feature-number">03</div>
+                <div class="feature-layout">
+                    <div class="feature-visual">
+                        <div class="mockup agents-mockup">
+                            <div class="mockup-header">
+                                <span>فريق العمل</span>
+                                <button class="add-btn">
+                                    <i data-lucide="user-plus" class="icon-sm"></i>
+                                    إضافة
+                                </button>
+                            </div>
+                            <div class="agents-list">
+                                <div class="agent-row online">
+                                    <div class="agent-avatar">
+                                        <i data-lucide="user" class="icon-sm"></i>
+                                    </div>
+                                    <div class="agent-info">
+                                        <strong>Agent 1</strong>
+                                        <span class="status">
+                                            <i data-lucide="circle" class="status-dot"></i>
+                                            متصل
+                                        </span>
+                                    </div>
+                                    <span class="agent-count">
+                                        <i data-lucide="message-circle" class="icon-xs"></i>
+                                        15
+                                    </span>
+                                </div>
+                                <div class="agent-row online">
+                                    <div class="agent-avatar">
+                                        <i data-lucide="user" class="icon-sm"></i>
+                                    </div>
+                                    <div class="agent-info">
+                                        <strong>Agent 2</strong>
+                                        <span class="status">
+                                            <i data-lucide="circle" class="status-dot"></i>
+                                            متصل
+                                        </span>
+                                    </div>
+                                    <span class="agent-count">
+                                        <i data-lucide="message-circle" class="icon-xs"></i>
+                                        12
+                                    </span>
+                                </div>
+                                <div class="agent-row online">
+                                    <div class="agent-avatar">
+                                        <i data-lucide="user" class="icon-sm"></i>
+                                    </div>
+                                    <div class="agent-info">
+                                        <strong>Agent 3</strong>
+                                        <span class="status">
+                                            <i data-lucide="circle" class="status-dot"></i>
+                                            متصل
+                                        </span>
+                                    </div>
+                                    <span class="agent-count">
+                                        <i data-lucide="message-circle" class="icon-xs"></i>
+                                        8
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="unlimited-tag">
+                                <i data-lucide="infinity" class="icon-sm"></i>
+                                عدد غير محدود
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Agents بعدد غير محدود</h3>
+                        <p>ضيف أي عدد من الموظفين بدون تكلفة إضافية</p>
+                        <ul class="benefits">
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                توزيع تلقائي
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                تتبع الأداء
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                صلاحيات مخصصة
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-showcase reverse highlight">
+                <div class="feature-number">04</div>
+                <div class="feature-layout">
+                    <div class="feature-content">
+                        <h3>AI Agent ذكي</h3>
+                        <p>يرد فوراً، يفهم الرسائل، ويحدد العملاء الأقرب للشراء</p>
+                        <ul class="benefits">
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                ردود فورية 24/7
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                فهم العربية والإنجليزية
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                تحليل نية الشراء
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" class="icon-sm"></i>
+                                تحويل للـ Agents
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="mockup ai-mockup">
+                            <div class="ai-header">
+                                <span class="ai-badge">
+                                    <i data-lucide="bot" class="icon-sm"></i>
+                                    AI Agent
+                                </span>
+                            </div>
+                            <div class="ai-chat">
+                                <div class="chat-bubble customer">
+                                    <p>السعر كام؟</p>
+                                    <span class="time">10:30</span>
+                                </div>
+                                <div class="chat-bubble ai">
+                                    <p>السعر 299 جنيه، ومتاح خصم 10% دلوقتي</p>
+                                    <span class="time">10:30</span>
+                                    <span class="intent high">
+                                        <i data-lucide="trending-up" class="icon-xs"></i>
+                                        نية شراء عالية
+                                    </span>
+                                </div>
+                                <div class="chat-bubble customer">
+                                    <p>التوصيل كام يوم؟</p>
+                                    <span class="time">10:31</span>
+                                </div>
+                                <div class="chat-bubble ai">
+                                    <p>2-3 أيام لكل المحافظات</p>
+                                    <span class="time">10:31</span>
+                                    <span class="intent very-high">
+                                        <i data-lucide="zap" class="icon-xs"></i>
+                                        جاهز للشراء
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Status -->
+    <section class="section" id="status">
+        <div class="container">
+            <div class="status-badge">
+                <span class="pulse-dot"></span>
+                <span>Production Stage</span>
+            </div>
+            
+            <h2 class="section-title">دلوقتي إحنا في مرحلة Production</h2>
+            
+            <div class="metrics-dashboard">
+                <div class="metric-card primary">
+                    <div class="metric-icon">
+                        <i data-lucide="banknote" class="icon"></i>
+                    </div>
+                    <div class="metric-value" data-target="63000">0</div>
+                    <div class="metric-label">جنيه مبيعات</div>
+                    <div class="metric-period">خلال 3 شهور</div>
+                    <div class="metric-chart">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i data-lucide="users" class="icon"></i>
+                    </div>
+                    <div class="metric-value" data-target="17">0</div>
+                    <div class="metric-label">عميل يدفع</div>
+                    <div class="customers-avatars">
+                        <span class="avatar">1</span>
+                        <span class="avatar">2</span>
+                        <span class="avatar">3</span>
+                        <span class="avatar">+14</span>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i data-lucide="trending-up" class="icon"></i>
+                    </div>
+                    <div class="metric-value">+125%</div>
+                    <div class="metric-label">نمو شهري</div>
+                    <div class="growth-chart">
+                        <div class="bar" style="height: 30%"></div>
+                        <div class="bar" style="height: 60%"></div>
+                        <div class="bar" style="height: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="quick-stat">
+                    <div class="stat-icon">
+                        <i data-lucide="message-square" class="icon"></i>
+                    </div>
+                    <strong>12,450</strong>
+                    <span>رسالة معالجة</span>
+                </div>
+                <div class="quick-stat">
+                    <div class="stat-icon">
+                        <i data-lucide="zap" class="icon"></i>
+                    </div>
+                    <strong>< 30 ثانية</strong>
+                    <span>وقت الرد</span>
+                </div>
+                <div class="quick-stat">
+                    <div class="stat-icon">
+                        <i data-lucide="smile" class="icon"></i>
+                    </div>
+                    <strong>94%</strong>
+                    <span>رضا العملاء</span>
+                </div>
+                <div class="quick-stat">
+                    <div class="stat-icon">
+                        <i data-lucide="target" class="icon"></i>
+                    </div>
+                    <strong>67%</strong>
+                    <span>معدل التحويل</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Market -->
+    <section class="section" id="market">
+        <div class="container">
+            <h2 class="section-title">فرصة سوق ضخمة</h2>
+            <p class="section-subtitle">سوق الـ e-commerce في مصر</p>
+            
+            <div class="market-visual">
+                <div class="market-size">
+                    <div class="big-number">
+                        <span class="number">50,000</span>
+                        <span class="plus">+</span>
+                    </div>
+                    <p class="market-label">براند في مصر</p>
+                    <div class="brands-visualization" id="brandsViz"></div>
+                </div>
+                
+                <div class="market-growth">
+                    <div class="growth-bars">
+                        <div class="year-bar">
+                            <div class="bar-fill" style="height: 60%">
+                                <span>50K</span>
+                            </div>
+                            <span class="year">2024</span>
+                        </div>
+                        <div class="year-bar">
+                            <div class="bar-fill" style="height: 78%">
+                                <span>65K</span>
+                            </div>
+                            <span class="year">2025</span>
+                        </div>
+                        <div class="year-bar">
+                            <div class="bar-fill" style="height: 100%">
+                                <span>84K</span>
+                            </div>
+                            <span class="year">2026</span>
+                        </div>
+                    </div>
+                    <div class="growth-rate">
+                        <span class="rate">+30%</span>
+                        <span class="rate-label">نمو سنوي</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="market-insights">
+                <div class="insight">
+                    <div class="insight-icon">
+                        <i data-lucide="target" class="icon"></i>
+                    </div>
+                    <h4>السوق المستهدف</h4>
+                    <p>براندات صغيرة ومتوسطة تبيع على السوشيال ميديا</p>
+                </div>
+                <div class="insight">
+                    <div class="insight-icon">
+                        <i data-lucide="lightbulb" class="icon"></i>
+                    </div>
+                    <h4>المشكلة</h4>
+                    <p>90% من البراندات مش عندها موقع أو نظام إدارة</p>
+                </div>
+                <div class="insight">
+                    <div class="insight-icon">
+                        <i data-lucide="rocket" class="icon"></i>
+                    </div>
+                    <h4>الفرصة</h4>
+                    <p>حل شامل بسعر مناسب يوفر وقت ومجهود</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Investment -->
+    <section class="section" id="investment">
+        <div class="container">
+            <h2 class="section-title">حاليًا بنجمع</h2>
+            
+            <div class="investment-amount">
+                <span class="currency">EGP</span>
+                <span class="amount">300,000</span>
+            </div>
+            
+            <div class="allocation">
+                <h3>استخدام التمويل</h3>
+                
+                <div class="allocation-item">
+                    <div class="allocation-header">
+                        <span>تطوير البنية التحتية</span>
+                        <span class="percentage">50%</span>
+                    </div>
+                    <div class="allocation-bar">
+                        <div class="bar-fill infra" data-width="50"></div>
+                    </div>
+                    <span class="allocation-amount">150,000 جنيه</span>
+                    <ul class="allocation-details">
+                        <li>تحسين الأداء والسرعة</li>
+                        <li>تطوير AI Agent</li>
+                        <li>أمان وحماية البيانات</li>
+                    </ul>
+                </div>
+                
+                <div class="allocation-item">
+                    <div class="allocation-header">
+                        <span>التسويق والنمو</span>
+                        <span class="percentage">35%</span>
+                    </div>
+                    <div class="allocation-bar">
+                        <div class="bar-fill marketing" data-width="35"></div>
+                    </div>
+                    <span class="allocation-amount">105,000 جنيه</span>
+                    <ul class="allocation-details">
+                        <li>حملات إعلانية مستهدفة</li>
+                        <li>فريق مبيعات</li>
+                        <li>محتوى تسويقي</li>
+                    </ul>
+                </div>
+                
+                <div class="allocation-item">
+                    <div class="allocation-header">
+                        <span>العمليات والدعم</span>
+                        <span class="percentage">15%</span>
+                    </div>
+                    <div class="allocation-bar">
+                        <div class="bar-fill operations" data-width="15"></div>
+                    </div>
+                    <span class="allocation-amount">45,000 جنيه</span>
+                    <ul class="allocation-details">
+                        <li>فريق دعم العملاء</li>
+                        <li>تدريب وتأهيل</li>
+                        <li>مصاريف تشغيلية</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="expected-results">
+                <h3>النتائج المتوقعة</h3>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i data-lucide="bar-chart-3" class="icon"></i>
+                        </div>
+                        <strong class="result-value">500+</strong>
+                        <span class="result-label">عميل جديد</span>
+                        <span class="result-period">خلال 12 شهر</span>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i data-lucide="coins" class="icon"></i>
+                        </div>
+                        <strong class="result-value">2M+</strong>
+                        <span class="result-label">جنيه إيرادات</span>
+                        <span class="result-period">سنوياً</span>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i data-lucide="rocket" class="icon"></i>
+                        </div>
+                        <strong class="result-value">10x</strong>
+                        <span class="result-label">نمو متوقع</span>
+                        <span class="result-period">السنة الأولى</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="final-cta">
+                <div class="cta-logo">
+                    <svg viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="50" class="logo-ring"/>
+                        <text x="60" y="75" class="logo-r">R</text>
+                    </svg>
+                </div>
+                <h2 class="cta-brand">ربلايا</h2>
+                <p class="cta-tagline">المستقبل الرقمي للتجارة الإلكترونية في مصر</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+/* ===== ADVANCED ENHANCEMENTS ===== */
+
+/* Animated Background Particles */
+.section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(16, 185, 129, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Floating Elements Animation */
+@keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes float-medium {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-15px) translateX(10px); }
+}
+
+@keyframes float-fast {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+/* Enhanced Card Styles with 3D Effect */
+.stat-card,
+.metric-card,
+.problem-card,
+.insight,
+.result-card,
+.feature-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.stat-card:hover,
+.metric-card:hover,
+.problem-card:hover,
+.insight:hover,
+.result-card:hover {
+    transform: translateY(-15px) rotateX(5deg);
+    box-shadow: 
+        0 30px 90px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* Neon Glow Effect */
+.brand-name,
+.investment-amount .amount {
+    text-shadow: 
+        0 0 10px rgba(59, 130, 246, 0.5),
+        0 0 20px rgba(139, 92, 246, 0.3),
+        0 0 30px rgba(59, 130, 246, 0.2);
+}
+
+/* Animated Gradient Border */
+@keyframes border-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.phone,
+.browser-mockup,
+.mockup {
+    position: relative;
+}
+
+.phone::after,
+.browser-mockup::after,
+.mockup::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(
+        45deg,
+        var(--blue),
+        var(--purple),
+        var(--cyan),
+        var(--blue)
+    );
+    background-size: 300% 300%;
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    animation: border-flow 3s ease infinite;
+    transition: opacity 0.3s ease;
+}
+
+.phone:hover::after,
+.browser-mockup:hover::after,
+.mockup:hover::after {
+    opacity: 0.5;
+}
+
+/* Particle Effect on Hover */
+.stat-card,
+.metric-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before,
+.metric-card::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.stat-card:hover::before,
+.metric-card:hover::before {
+    opacity: 1;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.notification,
+.message-item,
+.agent-row {
+    position: relative;
+    overflow: hidden;
+}
+
+.notification::after,
+.message-item::after,
+.agent-row::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: translateX(-100%);
+}
+
+.notification:hover::after,
+.message-item:hover::after,
+.agent-row:hover::after {
+    animation: shimmer 1s ease;
+}
+
+/* Glowing Dots */
+.nav-dots .dot {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+}
+
+.nav-dots .dot.active {
+    animation: pulse-ring 2s infinite, glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.5); }
+}
+
+/* Typing Indicator */
+.chat-bubble.ai::before {
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: typing-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes typing-pulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Ripple Effect on Click */
+.add-btn,
+.channel {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(0);
+    animation: ripple-animation 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Parallax Layers */
+.hero-title .line,
+.section-title {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* Smooth Reveal Animation */
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.stat-card,
+.metric-card,
+.problem-card,
+.insight,
+.result-card {
+    animation: reveal-up 0.8s ease-out backwards;
+}
+
+/* Stagger Animation Delays */
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+
+.problem-card:nth-child(1) { animation-delay: 0.1s; }
+.problem-card:nth-child(2) { animation-delay: 0.2s; }
+.problem-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* Morphing Shapes Background */
+@keyframes morph {
+    0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+.bg-gradient::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+    animation: morph 8s ease-in-out infinite, float-slow 6s ease-in-out infinite;
+    filter: blur(40px);
+}
+
+/* Enhanced Progress Bar */
+.progress-bar {
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--purple),
+        var(--cyan),
+        var(--blue)
+    );
+    background-size: 200% 100%;
+    animation: progress-flow 3s linear infinite;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+@keyframes progress-flow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* Holographic Effect */
+.logo-ar,
+.amount {
+    position: relative;
+}
+
+.logo-ar::before,
+.amount::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: holographic 3s linear infinite;
+}
+
+@keyframes holographic {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* Magnetic Hover Effect */
+.channel,
+.add-btn,
+.nav-dots .dot {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Glitch Effect on Error */
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+.error-icon {
+    animation: glitch 0.3s ease-in-out infinite;
+}
+
+/* Liquid Animation */
+@keyframes liquid {
+    0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    50% { border-radius: 50% 50% 30% 70% / 30% 30% 70% 70%; }
+    75% { border-radius: 70% 30% 50% 50% / 40% 70% 30% 60%; }
+}
+
+.stat-icon,
+.metric-icon,
+.insight-icon,
+.result-icon {
+    animation: liquid 8s ease-in-out infinite;
+}
+
+/* Spotlight Effect */
+.section {
+    position: relative;
+}
+
+.section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(59, 130, 246, 0.05) 0%,
+        transparent 50%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.section:hover::after {
+    opacity: 1;
+}
+
+/* Scan Line Effect */
+@keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(59, 130, 246, 0.5),
+        transparent
+    );
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Enhanced Scroll Indicator */
+.scroll-indicator {
+    position: relative;
+}
+
+.scroll-indicator::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--white)
+    );
+    animation: scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
